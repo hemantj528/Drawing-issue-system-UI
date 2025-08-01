@@ -1,0 +1,102 @@
+import React, { useState } from "react";
+import axios from "axios";
+
+const PdfUploader = () => {
+  const [file, setFile] = useState(null);
+  const [productName, setProductName] = useState("");
+  const [message, setMessage] = useState("");
+  const [revision, setRevision] = useState();
+  const [description, setDescription] = useState();
+
+  const handleFileChange = (e) => {
+    setFile(e.target.files[0]);
+    setMessage("");
+  };
+
+  const handleUpload = async () => {
+    if (!productName.trim()) {
+      setMessage("Product name is required.");
+      return;
+    }
+
+    if (!file) {
+      setMessage("Please select a PDF file to upload.");
+      return;
+    }
+
+    const formData = new FormData();
+    formData.append("file", file);
+    formData.append("productName", productName); // Add productName to request
+    formData.append("revision", revision);
+    formData.append("description", description);
+
+    try {
+      const response = await axios.post("http://localhost:8081/pdf/upload", formData, {
+        headers: {
+          "Content-Type": "multipart/form-data"        },
+      });
+
+      setMessage("File uploaded successfully!");
+      setFile(null);
+      setProductName("");
+    } catch (error) {
+      setMessage("File upload failed.");
+      console.error(error);
+    }
+  };
+
+  return (
+    <div>
+
+       <form onSubmit={handleUpload} className="p-4 border rounded shadow bg-light" style={{ maxWidth: 500 }}>
+      <div className="mb-3">
+        <label htmlFor="productNumber" className="form-label">Product Number *</label>
+        <input
+          type="text"
+          className={`form-control`}
+          name="productName"
+          value={productName}
+        onChange={(e) => setProductName(e.target.value)}
+        />
+       
+      </div>
+
+      <div className="mb-3">
+        <label htmlFor="revisionNumber" className="form-label">Revision Number *</label>
+        <input
+          type="number"
+          
+          value={revision}
+        onChange={(e) => setRevision(e.target.value)}
+        />
+      </div>
+
+      <div className="mb-3">
+        <label htmlFor="file" className="form-label">Upload PDF *</label>
+        <input
+          type="file"
+        accept="application/pdf"
+        onChange={handleFileChange}
+        />
+      </div>
+
+      <div className="mb-3">
+        <label htmlFor="description" className="form-label">Description (optional)</label>
+        <textarea
+          className="form-control"
+          rows="3"
+          value={description}
+        onChange={(e) => setDescription(e.target.value)}
+        />
+      </div>
+
+      <button type="submit" className="btn btn-primary w-100">
+        Submit
+      </button>
+    </form>
+
+    </div>
+  );
+};
+
+export default PdfUploader;
