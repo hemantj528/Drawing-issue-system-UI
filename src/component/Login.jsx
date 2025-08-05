@@ -1,4 +1,4 @@
-import { useRef } from "react";
+import { useRef, useState } from "react";
 import axios from "axios";
 import '../css/form.css';
 import { Link, useNavigate } from "react-router-dom";
@@ -7,6 +7,7 @@ function Login() {
 
     const userName = useRef();
     const password = useRef();
+    const [errorMsg, setErrorMsg] = useState('');
 
     let usenavigate = useNavigate();
 
@@ -24,16 +25,16 @@ function Login() {
             localStorage.setItem("username", userName.current.value)
             localStorage.setItem("jwt-token", JSON.stringify(result.data.token));
 
-            if(result.data.userRole === "ROLE_ADMIN"){
+            if (result.data.userRole.includes("ROLE_ADMIN")) {
                 usenavigate("/home")
-            }else {
+            } else {
                 usenavigate("/user-home");
             }
-           
-            
+
+
         }).catch(error => {
             console.log(error);
-            window.alert("Please login with correct credentials")
+            setErrorMsg(error.response.data.message);
         })
 
 
@@ -43,21 +44,32 @@ function Login() {
     }
 
     return (
-        <form className="container" onSubmit={onSubmitHandler}>
-            <div className="form-container">
-                <div class="mb-3 ">
-                    <label for="exampleInputEmail1" class="form-label text-login">User Name</label>
-                    <input type="text" ref={userName} class="form-control" id="exampleInputEmail1" aria-describedby="emailHelp" placeholder="User Name" required="true" />
-                </div>
-                <div class="mb-3">
-                    <label for="exampleInputPassword1" class="form-label text-login">Password</label>
-                    <input type="password" ref={password} class="form-control" id="exampleInputPassword1" placeholder="Password" required="true" />
-                </div>
+        <div className="login-container">
+            <form className="login-card" onSubmit={onSubmitHandler}>
+                <h2>Login</h2>
 
-                <button type="submit" class="btn btn-primary">Login</button>
+                <label htmlFor="username">Username</label>
+                <input
+                    id="username"
+                    type="text"
+                    placeholder="Enter username"
+                    ref={userName}
+                    required
+                />
 
-            </div>
-        </form>
+                <label htmlFor="password">Password</label>
+                <input
+                    id="password"
+                    type="password"
+                    placeholder="Enter password"
+                    ref={password}
+                    required
+                />
+
+                <button type="submit">Login</button>
+                {errorMsg && <div style={{ color: 'red' }}>{errorMsg}</div>}
+                </form>
+    </div>
     );
 }
 export default Login;

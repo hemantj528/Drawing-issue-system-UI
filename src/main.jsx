@@ -26,6 +26,22 @@ axios.interceptors.request.use((request)=>{
   return request;
 
 })
+
+axios.interceptors.response.use(
+  (response) => response,
+  (error) => {
+    if (
+      error.response &&
+      (error.response.status === 401 || error.response.status === 403)
+    ) {
+      // Handle token expiration or forbidden access
+      alert("Session expired. Please log in again.");
+      console.log("loged out")
+      localStorage.removeItem("jwt-token");
+      window.location.href = "/login";
+    }
+    return Promise.reject(error);
+  })
 const router = createBrowserRouter([
   {
     path: "/",

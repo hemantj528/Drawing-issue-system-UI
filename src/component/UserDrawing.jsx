@@ -78,12 +78,13 @@ function UserDrawing() {
                 </form>
             </div>
         </nav>
-        <table class="table">
+        <table className="styled-table">
             <thead>
-                <tr>
+                <tr style={{textAlign: 'center'}}>
                     <th scope="col">ProductName</th>
                     <th scope="col">Revison No</th>
                     <th scope="col">Download</th>
+                    <th scope="col">Action</th>
                 </tr>
             </thead>
             <tbody>
@@ -93,7 +94,7 @@ function UserDrawing() {
                             <td>{data.productNumber}</td>
                             <td>{data.revisionNo}</td>
                             <td>{format(new Date(data.uploadDate), 'dd MMM yyyy, hh:mm:ss a')}</td>
-                            <button onClick={() => downloadPdf(data.pdfUrl)}>Download</button>
+                            <button class="btn btn-success" onClick={() => downloadPdf(data.pdfUrl)}>Download</button>
 
                         </tr>
                     ))
@@ -103,7 +104,7 @@ function UserDrawing() {
 
         {/* Pagination Controls */}
         <div style={{ marginTop: "10px" }}>
-            <button
+            <button type="button" class="btn btn-light"
                 onClick={() => setCurrentPage((prev) => Math.max(prev - 1, 0))}
                 disabled={currentPage === 0}
             >
@@ -111,7 +112,7 @@ function UserDrawing() {
             </button>
 
             {[...Array(totalPages)].map((_, i) => (
-                <button
+                <button type="button" class="btn btn-light"
                     key={i}
                     onClick={() => setCurrentPage(i)}
                     style={{
@@ -123,7 +124,7 @@ function UserDrawing() {
                 </button>
             ))}
 
-            <button
+            <button type="button" class="btn btn-light"
                 onClick={() =>
                     setCurrentPage((prev) => Math.min(prev + 1, totalPages - 1))
                 }

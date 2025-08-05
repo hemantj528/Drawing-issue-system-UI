@@ -7,13 +7,16 @@ const PdfUploader = () => {
   const [message, setMessage] = useState("");
   const [revision, setRevision] = useState();
   const [description, setDescription] = useState();
+  const [errorMsg, setErrorMsg] = useState('');
+
 
   const handleFileChange = (e) => {
     setFile(e.target.files[0]);
     setMessage("");
   };
 
-  const handleUpload = async () => {
+  const handleUpload = async (e) => {
+    e.preventDefault();
     if (!productName.trim()) {
       setMessage("Product name is required.");
       return;
@@ -33,67 +36,67 @@ const PdfUploader = () => {
     try {
       const response = await axios.post("http://localhost:8081/pdf/upload", formData, {
         headers: {
-          "Content-Type": "multipart/form-data"        },
+          "Content-Type": "multipart/form-data"
+        },
       });
 
       setMessage("File uploaded successfully!");
       setFile(null);
       setProductName("");
     } catch (error) {
-      setMessage("File upload failed.");
+      setMessage("File upload failed, kindly enter correct data");
       console.error(error);
     }
   };
 
-  return (
-    <div>
+  return (<div>
+      <form onSubmit={handleUpload} className="p-4 border rounded shadow bg-light" style={{ maxWidth: 500, margin: 'auto' }}>
+       {message && <div style={{ color: 'red' }}>{message}</div>}
+        <div className="mb-3">
+          <label htmlFor="productNumber" className="form-label">Product Number *</label>
+          <input
+            type="text"
+            className={`form-control`}
+            name="productName"
+            value={productName}
+            onChange={(e) => setProductName(e.target.value)}
+          />
 
-       <form onSubmit={handleUpload} className="p-4 border rounded shadow bg-light" style={{ maxWidth: 500 }}>
-      <div className="mb-3">
-        <label htmlFor="productNumber" className="form-label">Product Number *</label>
-        <input
-          type="text"
-          className={`form-control`}
-          name="productName"
-          value={productName}
-        onChange={(e) => setProductName(e.target.value)}
-        />
-       
-      </div>
+        </div>
 
-      <div className="mb-3">
-        <label htmlFor="revisionNumber" className="form-label">Revision Number *</label>
-        <input
-          type="number"
-          
-          value={revision}
-        onChange={(e) => setRevision(e.target.value)}
-        />
-      </div>
+        <div className="mb-3">
+          <label htmlFor="revisionNumber" className="form-label">Revision Number *</label>
+          <input
+            type="number"
+required className={`form-control`}
+            value={revision} min="1"
+            onChange={(e) => setRevision(e.target.value)}
+          />
+        </div>
 
-      <div className="mb-3">
-        <label htmlFor="file" className="form-label">Upload PDF *</label>
-        <input
-          type="file"
-        accept="application/pdf"
-        onChange={handleFileChange}
-        />
-      </div>
+        <div className="mb-3">
+          <label htmlFor="file" className="form-label">Upload PDF *</label>
+          <input
+            type="file" className={`form-control`}
+            accept="application/pdf"
+            onChange={handleFileChange}
+          />
+        </div>
 
-      <div className="mb-3">
-        <label htmlFor="description" className="form-label">Description (optional)</label>
-        <textarea
-          className="form-control"
-          rows="3"
-          value={description}
-        onChange={(e) => setDescription(e.target.value)}
-        />
-      </div>
+        <div className="mb-3">
+          <label htmlFor="description" className="form-label">Description (optional)</label>
+          <textarea
+            className="form-control"
+            rows="3"
+            value={description}
+            onChange={(e) => setDescription(e.target.value)}
+          />
+        </div>
 
-      <button type="submit" className="btn btn-primary w-100">
-        Submit
-      </button>
-    </form>
+        <button type="submit" className="btn btn-primary w-100">
+          Submit
+        </button>
+      </form>
 
     </div>
   );

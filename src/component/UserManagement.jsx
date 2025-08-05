@@ -10,7 +10,7 @@ const UserManagement = () => {
   const [totalPages, setTotalPages] = useState(0);
   const [userList, setUserList] = useState([]);
   const [role, setRole] = useState("ROLE_USER");
-
+  const [errorMsg, setErrorMsg] = useState('');
   useEffect(() => {
     getAllUser(currentPage)
   }, [currentPage])
@@ -31,6 +31,7 @@ const UserManagement = () => {
 
     } catch (error) {
       console.log(error)
+
     }
   };
   // Add User
@@ -46,9 +47,10 @@ const UserManagement = () => {
       setName("");
       setpassword("");
       getAllUser(currentPage);
+      setErrorMsg("");
     } catch (error) {
       console.log(error)
-      console.log("error in user adding")
+      setErrorMsg(error.response.data.message);
     }
   }
 
@@ -66,61 +68,62 @@ const UserManagement = () => {
 
   return (
     <div>
-      <h2>User Management</h2>
+      {errorMsg && <div style={{ color: 'red' }}>{errorMsg}</div>}
 
-      {/* Form */}
       <div>
-        <input
-          type="text"
+        <input className="custom-select"
+          type="text" required
           placeholder="Enter name"
           value={name}
           onChange={(e) => setName(e.target.value)}
           style={{ marginRight: "10px" }}
         />
-        <input
-          type="text"
+        <input  className="custom-select"
+          type="text" required
           placeholder="Enter password"
           value={password}
           onChange={(e) => setpassword(e.target.value)}
           style={{ marginRight: "10px" }}
         />
 
-        <select value={role} onChange={(e) => setRole(e.target.value)}>
+        <select required style={{ marginRight: "10px" }} value={role} onChange={(e) => setRole(e.target.value)} className="custom-select custom-drop">
           <option value="ROLE_USER">User</option>
           <option value="ROLE_ADMIN">Admin</option>
-        </select><br />
-        <button onClick={handleAddUser}>Add User</button>
+        </select>
+        
+        <button style={{ marginRight: "10px" }} type="button" class="btn btn-success" onClick={handleAddUser}>Add User</button>
       </div>
-
-      <table class="table">
-        <thead>
-          <tr>
-            <th scope="col">Name</th>
-            <th scope="col">Role</th>
-            <th scope="col">Action</th>
-          </tr>
-        </thead>
-        <tbody>
-          {userList.length === 0 ? (
-            <tr><td colSpan="3" align="center">No users added</td></tr>
-          ) : (
-            userList.map((user) => (
-              <tr key={user.id}>
-                <td>{user.name}</td><td>{user.username}</td>
-                <td>{user.name}</td><td>{user.role}</td>
-                <td>
-                  <button disabled={loggedInUser === user.username} onClick={() => handleDeleteUser(user.username)} >Delete</button>
-                </td>
-              </tr>
-            ))
-          )}
-        </tbody>
-      </table>
+      <div>
+        <table className="styled-table">
+          <thead>
+            <tr style={{textAlign: 'center'}}>
+              <th scope="col">Name</th>
+              <th scope="col">Role</th>
+              <th scope="col">Action</th>
+            </tr>
+          </thead>
+          <tbody>
+            {userList.length === 0 ? (
+              <tr><td colSpan="3" align="center">No users added</td></tr>
+            ) : (
+              userList.map((user) => (
+                <tr key={user.id}>
+                  <td>{user.username}</td>
+                  <td>{user.role}</td>
+                  <td>
+                    <button type="button" class="btn btn-danger" disabled={loggedInUser === user.username} onClick={() => handleDeleteUser(user.username)} >Delete</button>
+                  </td>
+                </tr>
+              ))
+            )}
+          </tbody>
+        </table>
+      </div>
 
 
       {/* Pagination Controls */}
       <div style={{ marginTop: "10px" }}>
-        <button
+        <button type="button" class="btn btn-light"
           onClick={() => setCurrentPage((prev) => Math.max(prev - 1, 0))}
           disabled={currentPage === 0}
         >
@@ -128,7 +131,7 @@ const UserManagement = () => {
         </button>
 
         {[...Array(totalPages)].map((_, i) => (
-          <button
+          <button type="button" class="btn btn-light"
             key={i}
             onClick={() => setCurrentPage(i)}
             style={{
@@ -140,7 +143,7 @@ const UserManagement = () => {
           </button>
         ))}
 
-        <button
+        <button type="button" class="btn btn-light"
           onClick={() =>
             setCurrentPage((prev) => Math.min(prev + 1, totalPages - 1))
           }
