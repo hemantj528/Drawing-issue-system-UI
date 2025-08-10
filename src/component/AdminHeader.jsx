@@ -2,6 +2,8 @@ import axios from "axios";
 import { useEffect, useState } from "react";
 import { CSVLink } from "react-csv";
 import { Link, useNavigate } from "react-router-dom";
+import logo from "../assets/logo.jpeg"
+
 
 function AdminHeader() {
   useEffect(() => {
@@ -11,7 +13,7 @@ function AdminHeader() {
   })
   const navigagte = useNavigate();
   const [active, setActive] = useState('home');
-
+const apiUrl = window.RUNTIME_CONFIG?.API_URL;
   const [csvData, setCsvData] = useState([]);
   const [isReady, setIsReady] = useState(false);
 const today = new Date();
@@ -21,12 +23,13 @@ const fname = "drawingdetails"+ formatted+".csv";
     { label: "Product Number", key: "productNumber" },
     { label: "Revisio No", key: "revisionNo" },
     { label: "Document Name", key: "documentName" },
-    { label: "Upload Date", key: "uploadDate"}
+    { label: "Upload Date", key: "uploadDate"},
+    { label: "Description", key: "description"}
   ];
 
   const fetchDataAndPrepareCSV = async () => {
     try {
-      const response = await axios.get('http://localhost:8081/pdf/documents/download'); // <-- Replace with your API endpoint
+      const response = await axios.get(`${apiUrl}/pdf/documents/download`); // <-- Replace with your API endpoint
       const data = response.data;
       console.log("csv data")
       console.log(response)
@@ -52,7 +55,7 @@ const fname = "drawingdetails"+ formatted+".csv";
     return (<>
       <nav className="navbar">
         <div className="navbar-left">
-          <div className="navbar-logo">MyApp</div>
+          <img src={logo} alt="Logo" style={{ height: '40px' }} />
           <ul className="navbar-links">
             <li><Link to="/home" className={active === 'home' ? 'active' : ''} onClick={() => setActive('home')}>Home</Link></li>
             <li><Link to="/add-drawing" className={active === 'drawing' ? 'active' : ''} onClick={() => setActive('drawing')}>Drawing</Link></li>

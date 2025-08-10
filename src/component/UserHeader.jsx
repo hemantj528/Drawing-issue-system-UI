@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
+import logo from "../assets/logo.jpeg"
 
 function UserHeader() {
     useEffect(()=>{
@@ -16,7 +17,7 @@ function UserHeader() {
    return (<>
  <nav className="navbar">
   <div className="navbar-left">
-    <div className="navbar-logo">MyApp</div>
+    <img src={logo} alt="Logo" style={{ height: '40px' }} />
     <ul className="navbar-links">
       <li><Link to="/user-home" className={active === 'user-home' ? 'active' : ''} onClick={() => setActive('user-home')}>Home</Link></li>
       <li><Link to="/product-drawing" className={active === 'user-drawing' ? 'active' : ''} onClick={() => setActive('user-drawing')}>Drawing</Link></li>

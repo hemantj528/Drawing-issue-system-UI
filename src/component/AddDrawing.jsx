@@ -8,13 +8,17 @@ function AddDrawing() {
     const [documentList, setDocumentList] = useState([]);
     const [currentPage, setCurrentPage] = useState(0); // zero-based
     const [totalPages, setTotalPages] = useState(0);
+    const apiUrl = window.RUNTIME_CONFIG?.API_URL;
+
 
     useEffect(() => {
         getAllDocuments(currentPage)
+        
     }, [currentPage])
     const getAllDocuments = async (currentPage) => {
+        console.log(apiUrl);
         try {
-            const response = await axios.get(`http://localhost:8081/pdf/documents`, {
+            const response = await axios.get(`${apiUrl}/pdf/documents`, {
                 params: {
                     productName: productName,
                     page: currentPage,
@@ -31,7 +35,7 @@ function AddDrawing() {
     };
     const handleSearch = async () => {
         try {
-            const response = await axios.get(`http://localhost:8081/pdf/documents/search`, {
+            const response = await axios.get(`${apiUrl}/pdf/documents/search`, {
                 params: {
                     productName: productName,
                     page: 0,
@@ -83,7 +87,7 @@ function AddDrawing() {
                 <tr style={{textAlign: 'center'}}>
                     <th scope="col" >ProductName</th>
                     <th scope="col">Revison No</th>
-                    <th scope="col">Download</th>
+                    <th scope="col">Uploaded Date</th>
                     <th scope="col">Action</th>
                 </tr>
             </thead>

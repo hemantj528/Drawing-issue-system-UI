@@ -8,13 +8,14 @@ function UserDrawing() {
     const [documentList, setDocumentList] = useState([]);
     const [currentPage, setCurrentPage] = useState(0); // zero-based
     const [totalPages, setTotalPages] = useState(0);
+const apiUrl = window.RUNTIME_CONFIG?.API_URL;
 
     useEffect(() => {
         getAllDocuments(currentPage)
     }, [currentPage])
     const getAllDocuments = async (currentPage) => {
         try {
-            const response = await axios.get(`http://localhost:8081/pdf/documents/search/user`, {
+            const response = await axios.get(`${apiUrl}/pdf/documents/search/user`, {
                 params: {
                     productName: productName,
                     page: currentPage,
@@ -31,7 +32,7 @@ function UserDrawing() {
     };
     const handleSearch = async () => {
         try {
-            const response = await axios.get(`http://localhost:8081/pdf/documents/search-by-productname/user`, {
+            const response = await axios.get(`${apiUrl}/pdf/documents/search-by-productname/user`, {
                 params: {
                     productName: productName,
                     page: 0,
@@ -83,7 +84,7 @@ function UserDrawing() {
                 <tr style={{textAlign: 'center'}}>
                     <th scope="col">ProductName</th>
                     <th scope="col">Revison No</th>
-                    <th scope="col">Download</th>
+                    <th scope="col">Uploaded Date</th>
                     <th scope="col">Action</th>
                 </tr>
             </thead>

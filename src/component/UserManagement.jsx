@@ -11,6 +11,8 @@ const UserManagement = () => {
   const [userList, setUserList] = useState([]);
   const [role, setRole] = useState("ROLE_USER");
   const [errorMsg, setErrorMsg] = useState('');
+  const apiUrl = window.RUNTIME_CONFIG?.API_URL;
+
   useEffect(() => {
     getAllUser(currentPage)
   }, [currentPage])
@@ -19,7 +21,7 @@ const UserManagement = () => {
   const getAllUser = async (currentPage) => {
     console.log("user " + loggedInUser);
     try {
-      const response = await axios.get(`http://localhost:8081/auth/users`, {
+      const response = await axios.get(`${apiUrl}/auth/users`, {
         params: {
           page: currentPage,
           size: 5
@@ -38,7 +40,7 @@ const UserManagement = () => {
   const handleAddUser = async () => {
     if (!name.trim() || !password) return alert("Name and password required");
     try {
-      const response = await axios.post("http://localhost:8081/auth/register", {
+      const response = await axios.post(`${apiUrl}/auth/register`, {
         username: name,
         password: password,
         role: role
@@ -57,7 +59,7 @@ const UserManagement = () => {
   // Delete User
   const handleDeleteUser = async (name) => {
     try {
-      const response = await axios.delete(`http://localhost:8081/auth/delete/${name}`
+      const response = await axios.delete(`${apiUrl}/auth/delete/${name}`
       );
       console.log("user deleted")
       getAllUser(currentPage);

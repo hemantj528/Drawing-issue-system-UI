@@ -8,6 +8,8 @@ const PdfUploader = () => {
   const [revision, setRevision] = useState();
   const [description, setDescription] = useState();
   const [errorMsg, setErrorMsg] = useState('');
+  const [colorText,setColorText] = useState('red');
+const apiUrl = window.RUNTIME_CONFIG?.API_URL;
 
 
   const handleFileChange = (e) => {
@@ -26,6 +28,10 @@ const PdfUploader = () => {
       setMessage("Please select a PDF file to upload.");
       return;
     }
+    if (!description) {
+      setMessage("Description name is required.");
+      return;
+    }
 
     const formData = new FormData();
     formData.append("file", file);
@@ -34,24 +40,27 @@ const PdfUploader = () => {
     formData.append("description", description);
 
     try {
-      const response = await axios.post("http://localhost:8081/pdf/upload", formData, {
+      const response = await axios.post(`${apiUrl}/pdf/upload`, formData, {
         headers: {
           "Content-Type": "multipart/form-data"
         },
       });
 
       setMessage("File uploaded successfully!");
-      setFile(null);
+      setColorText('green');
+      setRevision('');
+      setDescription('');
+      setFile('');
       setProductName("");
     } catch (error) {
-      setMessage("File upload failed, kindly enter correct data");
-      console.error(error);
+      setMessage(error.response.data.message);
+      setColorText('red');
     }
   };
 
   return (<div>
       <form onSubmit={handleUpload} className="p-4 border rounded shadow bg-light" style={{ maxWidth: 500, margin: 'auto' }}>
-       {message && <div style={{ color: 'red' }}>{message}</div>}
+       {message && <div style={{ color: colorText }}>{message}</div>}
         <div className="mb-3">
           <label htmlFor="productNumber" className="form-label">Product Number *</label>
           <input
@@ -69,7 +78,7 @@ const PdfUploader = () => {
           <input
             type="number"
 required className={`form-control`}
-            value={revision} min="1"
+            value={revision} min="0"
             onChange={(e) => setRevision(e.target.value)}
           />
         </div>
@@ -84,7 +93,7 @@ required className={`form-control`}
         </div>
 
         <div className="mb-3">
-          <label htmlFor="description" className="form-label">Description (optional)</label>
+          <label htmlFor="description" className="form-label">Description *</label>
           <textarea
             className="form-control"
             rows="3"

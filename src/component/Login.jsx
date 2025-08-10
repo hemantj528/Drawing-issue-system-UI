@@ -8,6 +8,7 @@ function Login() {
     const userName = useRef();
     const password = useRef();
     const [errorMsg, setErrorMsg] = useState('');
+    const apiUrl = window.RUNTIME_CONFIG?.API_URL;
 
     let usenavigate = useNavigate();
 
@@ -17,7 +18,7 @@ function Login() {
         //console.log(password.current.value);
 
 
-        axios.post(`http://localhost:8081/auth/login`, {
+        axios.post(`${apiUrl}/auth/login`, {
             username: userName.current.value,
             password: password.current.value
         }).then(result => {

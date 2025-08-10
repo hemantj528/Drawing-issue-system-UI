@@ -18,7 +18,8 @@ import UserDrawing from './component/UserDrawing.jsx';
 
 axios.interceptors.request.use((request)=>{
   const token = JSON.parse(localStorage.getItem('jwt-token'));
-  if(request.url==="http://localhost:8081/auth/login"){
+  const apiUrl = window.RUNTIME_CONFIG?.API_URL;
+  if(request.url===`${apiUrl}/auth/login`){
     return request;
   }
   request.headers.Authorization=`Bearer ${token}`;
